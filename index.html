@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATTEBAYO! - Ultimate Naruto Shinobi Portal</title>
+    
+    <!-- Meta tags for SEO & premium indexing -->
+    <meta name="description" content="Discover characters, clans, villages, tailed beasts, and organizations from the Naruto universe using the live Dattebayo API. Styled with a premium responsive layout.">
+    <meta name="keywords" content="Naruto, Shippuden, Shinobi, Anime, Manga, Akatsuki, Konoha, Uchiha, Uzumaki, Tailed Beasts, Hokage">
+    <meta name="author" content="Antigravity Coding Assistant">
+    
+    <!-- Font Awesome Icons for beautiful visual additions -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- Ambient glowing backgrounds and cloud overlay details -->
+    <div class="chakra-ambient" id="chakra-bg"></div>
+    <div class="cloud-overlay" id="cloud-bg"></div>
+
+    <!-- --- NAVIGATION HEADER --- -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo-symbol" id="logo-symbol">N</div>
+            <div class="nav-logo-text" id="logo-text">Dattebayo!</div>
+        </div>
+        
+        <nav>
+            <ul class="nav-links" id="navbar-links">
+                <li class="active" data-view="home"><a href="#home"><i class="fa-solid fa-house-chimney"></i> Home</a></li>
+                <li data-view="characters"><a href="#characters"><i class="fa-solid fa-user-ninja"></i> Shinobi</a></li>
+                <li data-view="organizations"><a href="#organizations"><i class="fa-solid fa-circle-nodes"></i> Orgs</a></li>
+                <li data-view="clans-villages"><a href="#clans-villages"><i class="fa-solid fa-torii-gate"></i> Clans & Villages</a></li>
+                <li data-view="tailed-beasts"><a href="#tailed-beasts"><i class="fa-solid fa-paw"></i> Tailed Beasts</a></li>
+            </ul>
+        </nav>
+        
+        <div class="nav-actions">
+            <!-- Theme Swapper -->
+            <div class="theme-selector">
+                <button class="theme-btn active" data-theme="default" title="Konoha Theme">
+                    <i class="fa-solid fa-leaf"></i>
+                </button>
+                <button class="theme-btn" data-theme="akatsuki" title="Akatsuki Theme">
+                    <i class="fa-solid fa-cloud"></i>
+                </button>
+                <button class="theme-btn" data-theme="uchiha" title="Uchiha Theme">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Toggle -->
+            <div class="mobile-toggle" id="mobile-nav-toggle">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- --- HERO BANNER --- -->
+    <section class="hero" id="hero-banner">
+        <div class="hero-overlay"></div>
+        <span class="hero-tag"><i class="fa-solid fa-meteor"></i> LIVE SHINOBI ARCHIVE</span>
+        <h1 class="hero-title" id="hero-heading">SHINOBI <span>DATABASE</span></h1>
+        <p class="hero-description" id="hero-desc">
+            Explore the legendary Naruto universe. View detailed shinobi profiles, unique jutsu abilities, hidden villages, historic clans, and the powerful organization rosters updated in real-time.
+        </p>
+        
+        <!-- Interactive Live Stats Widget -->
+        <div class="hero-stats">
+            <div class="stat-item" title="Total Shinobi in database">
+                <span class="stat-number" id="stat-shinobi">---</span>
+                <span class="stat-label">Shinobi</span>
+            </div>
+            <div class="stat-item" title="Known Ninja Clans">
+                <span class="stat-number" id="stat-clans">---</span>
+                <span class="stat-label">Clans</span>
+            </div>
+            <div class="stat-item" title="Hidden Villages">
+                <span class="stat-number" id="stat-villages">---</span>
+                <span class="stat-label">Villages</span>
+            </div>
+            <div class="stat-item" title="Legendary Beasts">
+                <span class="stat-number" id="stat-beasts">10</span>
+                <span class="stat-label">Beasts</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- --- MAIN VIEWPORTS CONTAINER --- -->
+    <main>
+        
+        <!-- ================= HOME VIEW (DASHBOARD) ================= -->
+        <section id="view-home" class="view-section active">
+            <div class="home-grid">
+                
+                <!-- Left Dashboard column -->
+                <div class="dashboard-left" style="display: flex; flex-direction: column; gap: 2.5rem;">
+                    
+                    <!-- Dynamic Featured Character Banner -->
+                    <div class="dashboard-card" id="featured-ninja-card">
+                        <h3 class="card-title"><i class="fa-solid fa-star"></i> Featured Shinobi of the Day</h3>
+                        <div class="featured-ninja-banner" id="featured-ninja-container">
+                            <!-- Injected by JavaScript -->
+                            <div class="shuriken-spinner"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Navigation Guide -->
+                    <div class="dashboard-card">
+                        <h3 class="card-title"><i class="fa-solid fa-compass"></i> Quick Exploration Archive</h3>
+                        <p style="color: var(--text-muted); font-size: 0.95rem;">Select an archive category below to explore specific sections of the ninja world catalog immediately:</p>
+                        <div class="quick-nav-cards">
+                            <div class="quick-nav-card" data-target="characters">
+                                <i class="fa-solid fa-user-ninja quick-nav-icon"></i>
+                                <h4 class="quick-nav-title">All Shinobi</h4>
+                                <p class="quick-nav-desc">Browse through 1,400+ characters</p>
+                            </div>
+                            <div class="quick-nav-card" data-target="organizations">
+                                <i class="fa-solid fa-circle-nodes quick-nav-icon"></i>
+                                <h4 class="quick-nav-title">Organizations</h4>
+                                <p class="quick-nav-desc">Explore Akatsuki and Kara</p>
+                            </div>
+                            <div class="quick-nav-card" data-target="clans-villages">
+                                <i class="fa-solid fa-torii-gate quick-nav-icon"></i>
+                                <h4 class="quick-nav-title">Clans & Villages</h4>
+                                <p class="quick-nav-desc">Inspect villages and noble clans</p>
+                            </div>
+                            <div class="quick-nav-card" data-target="tailed-beasts">
+                                <i class="fa-solid fa-paw quick-nav-icon"></i>
+                                <h4 class="quick-nav-title">Tailed Beasts</h4>
+                                <p class="quick-nav-desc">Review powerful chakra beasts</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- Right Sidebar column -->
+                <div class="list-sidebar">
+                    
+                    <!-- Akatsuki Mini Roster -->
+                    <div class="dashboard-card">
+                        <h3 class="card-title"><i class="fa-solid fa-circle-nodes" style="color: #e11d48;"></i> Akatsuki Preview</h3>
+                        <div class="mini-list" id="akatsuki-preview-list">
+                            <!-- Injected by JavaScript -->
+                            <div style="text-align: center; padding: 2rem 0;"><div class="shuriken-spinner" style="width: 40px; height: 40px;"></div></div>
+                        </div>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 1.5rem;" id="go-to-akatsuki-btn">
+                            View Full Organization <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Kara Mini Roster -->
+                    <div class="dashboard-card">
+                        <h3 class="card-title"><i class="fa-solid fa-network-wired" style="color: #a855f7;"></i> Kara Members</h3>
+                        <div class="mini-list" id="kara-preview-list">
+                            <!-- Injected by JavaScript -->
+                            <div style="text-align: center; padding: 2rem 0;"><div class="shuriken-spinner" style="width: 40px; height: 40px;"></div></div>
+                        </div>
+                    </div>
+                    
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- ================= SHINOBI DATABASE VIEW ================= -->
+        <section id="view-characters" class="view-section">
+            <div class="section-header">
+                <h2 class="section-title">SHINOBI <span>ARCHIVES</span></h2>
+                <p class="section-subtitle">Search, filter, and discover all characters in the Naruto universe. Access details about their clans, ranks, and specialized jutsu.</p>
+            </div>
+            
+            <!-- Real-time dynamic controls -->
+            <div class="controls-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="character-search-input" placeholder="Search shinobi by name (e.g. Naruto, Itachi, Kakashi)..." autocomplete="off">
+                </div>
+                <div class="filter-select">
+                    <select id="clan-filter-select">
+                        <option value="">Filter by Clan (All)</option>
+                        <!-- Injected dynamically by JavaScript -->
+                    </select>
+                </div>
+                <div class="filter-select">
+                    <select id="village-filter-select">
+                        <option value="">Filter by Village (All)</option>
+                        <!-- Injected dynamically by JavaScript -->
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Data Grid for characters -->
+            <div class="card-grid" id="characters-grid">
+                <!-- Injected dynamically by JavaScript -->
+            </div>
+            
+            <!-- Grid Pagination controls -->
+            <div class="pagination" id="characters-pagination">
+                <button class="btn btn-outline" id="prev-page-btn" disabled><i class="fa-solid fa-arrow-left"></i> Prev</button>
+                <div class="page-indicator" id="page-num-display">Page <span>1</span> of <span>1</span></div>
+                <button class="btn btn-outline" id="next-page-btn">Next <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- ================= ORGANIZATIONS VIEW ================= -->
+        <section id="view-organizations" class="view-section">
+            <div class="section-header">
+                <h2 class="section-title">LEGENDARY <span>ORGANIZATIONS</span></h2>
+                <p class="section-subtitle">Examine the rosters of the major shadow organizations that have shaped history: the rogue Akatsuki and the enigmatic Kara.</p>
+            </div>
+            
+            <div class="directory-tabs">
+                <div class="tab-pill active" id="org-tab-akatsuki" data-org="akatsuki"><i class="fa-solid fa-cloud"></i> Akatsuki Syndicate</div>
+                <div class="tab-pill" id="org-tab-kara" data-org="kara"><i class="fa-solid fa-network-wired"></i> Kara Organization</div>
+            </div>
+
+            <!-- Active Organization Grid -->
+            <div class="card-grid" id="orgs-grid">
+                <!-- Injected by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================= CLANS & VILLAGES VIEW ================= -->
+        <section id="view-clans-villages" class="view-section">
+            <div class="section-header">
+                <h2 class="section-title">CLANS & <span>VILLAGES</span></h2>
+                <p class="section-subtitle">Browse major shinobi families and military settlements. Click on any card to filter all characters belonging to that group.</p>
+            </div>
+
+            <div class="directory-tabs">
+                <div class="tab-pill active" id="dir-tab-clans" data-dir="clans"><i class="fa-solid fa-torii-gate"></i> Noble Clans</div>
+                <div class="tab-pill" id="dir-tab-villages" data-dir="villages"><i class="fa-solid fa-mountain-sun"></i> Hidden Villages</div>
+            </div>
+
+            <!-- List Grid -->
+            <div class="directory-grid" id="clans-villages-grid">
+                <!-- Injected dynamically by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================= TAILED BEASTS VIEW ================= -->
+        <section id="view-tailed-beasts" class="view-section">
+            <div class="section-header">
+                <h2 class="section-title">TAILED <span>BEASTS</span></h2>
+                <p class="section-subtitle">Discover the 9 legendary titans created from the Ten-Tails, along with their Jinchuriki hosts, unique traits, and nature affinities.</p>
+            </div>
+
+            <div class="beast-container" id="beasts-list-container">
+                <!-- Injected dynamically by JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- --- DYNAMIC SCROLL MODAL --- -->
+    <div class="modal-overlay" id="detail-modal">
+        <div class="modal-container">
+            
+            <button class="modal-close-btn" id="modal-close-btn" aria-label="Close details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <!-- Left Panel (Identity & Visual) -->
+            <div class="modal-visual-sidebar">
+                <div class="modal-img-wrapper">
+                    <img src="" alt="" id="modal-ninja-image">
+                    <div class="modal-img-shade"></div>
+                </div>
+                <div class="modal-visual-info">
+                    <div>
+                        <h2 class="modal-ninja-name" id="modal-ninja-name">Uchiha Sasuke</h2>
+                        <div class="modal-ninja-clan" id="modal-ninja-clan">Uchiha Clan</div>
+                    </div>
+                    
+                    <!-- Voice Actors panel -->
+                    <div class="modal-voice-box">
+                        <div class="voice-title">
+                            <i class="fa-solid fa-microphone-lines"></i> Voice Actor (JP)
+                        </div>
+                        <div class="voice-actor" id="modal-voice-jp">Noriaki Sugiyama</div>
+                        <div class="voice-title" style="margin-top: 0.75rem;">
+                            <i class="fa-solid fa-language"></i> Voice Actor (EN)
+                        </div>
+                        <div class="voice-actor" id="modal-voice-en">Yuri Lowenthal</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel (Detailed Information Tabs) -->
+            <div class="modal-content-panel">
+                <div class="modal-tabs">
+                    <button class="modal-tab-btn active" data-pane="tab-general">Overview</button>
+                    <button class="modal-tab-btn" data-pane="tab-jutsu">Abilities & Jutsu</button>
+                    <button class="modal-tab-btn" data-pane="tab-debut">Debuts & Media</button>
+                    <button class="modal-tab-btn" data-pane="tab-relations">Relations & Group</button>
+                </div>
+                
+                <div class="modal-tab-content-wrapper">
+                    
+                    <!-- Pane 1: General Profile -->
+                    <div class="modal-tab-pane active" id="tab-general">
+                        <div class="details-group">
+                            <h3 class="details-group-title">Personal Information</h3>
+                            <div class="info-grid">
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-cake-candles"></i> Birthdate</span>
+                                    <span class="info-val" id="info-birthdate">---</span>
+                                </div>
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-venus-mars"></i> Gender</span>
+                                    <span class="info-val" id="info-sex">---</span>
+                                </div>
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-droplet"></i> Blood Type</span>
+                                    <span class="info-val" id="info-bloodtype">---</span>
+                                </div>
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-ruler-vertical"></i> Height (Part II)</span>
+                                    <span class="info-val" id="info-height">---</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="details-group">
+                            <h3 class="details-group-title">Ninja Ranking</h3>
+                            <div class="info-grid">
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-id-card"></i> Ninja Rank</span>
+                                    <span class="info-val" id="info-rank">---</span>
+                                </div>
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-barcode"></i> Registration ID</span>
+                                    <span class="info-val" id="info-registration">---</span>
+                                </div>
+                                <div class="info-cell" style="grid-column: span 2;">
+                                    <span class="info-label"><i class="fa-solid fa-shield-halved"></i> Classification</span>
+                                    <span class="info-val" id="info-classification">---</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pane 2: Jutsu and Chakra Elements -->
+                    <div class="modal-tab-pane" id="tab-jutsu">
+                        <div class="details-group">
+                            <h3 class="details-group-title">Chakra Nature Types</h3>
+                            <div class="beast-badges" id="nature-types-container" style="margin-bottom: 2rem;">
+                                <!-- Nature badges injected here -->
+                            </div>
+                        </div>
+                        <div class="details-group">
+                            <h3 class="details-group-title">Legendary Jutsu List</h3>
+                            <div class="bullet-grid" id="jutsus-container">
+                                <!-- Bullet items injected here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pane 3: Debut & Media Appearances -->
+                    <div class="modal-tab-pane" id="tab-debut">
+                        <div class="details-group">
+                            <h3 class="details-group-title">First Media Debut</h3>
+                            <div class="info-grid">
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-book-open"></i> Manga Chapter</span>
+                                    <span class="info-val" id="debut-manga">---</span>
+                                </div>
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-tv"></i> Anime Episode</span>
+                                    <span class="info-val" id="debut-anime">---</span>
+                                </div>
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-film"></i> Movie Appearance</span>
+                                    <span class="info-val" id="debut-movie">---</span>
+                                </div>
+                                <div class="info-cell">
+                                    <span class="info-label"><i class="fa-solid fa-gamepad"></i> Video Game Debut</span>
+                                    <span class="info-val" id="debut-game">---</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="details-group">
+                            <h3 class="details-group-title">Media Categories</h3>
+                            <div class="info-cell">
+                                <span class="info-label"><i class="fa-solid fa-circle-info"></i> Appears In</span>
+                                <span class="info-val" id="debut-appearsin">---</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pane 4: Family, Teams, and Affiliations -->
+                    <div class="modal-tab-pane" id="tab-relations">
+                        <div class="details-group">
+                            <h3 class="details-group-title">Shinobi Affiliations</h3>
+                            <div class="bullet-grid" id="affiliations-container" style="margin-bottom: 2rem;">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                        <div class="details-group">
+                            <h3 class="details-group-title">Teams & Collaborations</h3>
+                            <div class="bullet-grid" id="teams-container" style="margin-bottom: 2rem;">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                        <div class="details-group">
+                            <h3 class="details-group-title">Equipped Tools</h3>
+                            <div class="bullet-grid" id="tools-container">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.85rem; background: rgba(0,0,0,0.3); backdrop-filter: blur(10px);">
+        <p>&copy; 2026 Dattebayo Portal. All Naruto rights owned by Masashi Kishimoto, Shueisha, TV Tokyo, and Pierrot.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.75rem;">Created using the community-supported <a href="https://github.com/viniciusschuelter/dattebayo-api" target="_blank" style="color: var(--accent); text-decoration: underline;">Dattebayo API</a>.</p>
+    </footer>
+
+    <!-- Main JavaScript Logic -->
+    <script src="index.js"></script>
+</body>
+</html>
